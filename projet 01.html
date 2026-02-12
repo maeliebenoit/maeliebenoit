@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nom du Projet - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Syne:wght@400;600;700;800&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cream: #FFF8F0;
+            --color-dark: #1A1A1A;
+            --color-accent: #E63946;
+            --color-gray: #6B6B6B;
+            --color-light-gray: #E8E8E8;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Work Sans', sans-serif;
+            --font-accent: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-cream);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation flottante */
+        nav {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            animation: slideInRight 0.8s ease-out 0.2s both;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Bouton retour */
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 1000;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .back-button:hover {
+            color: var(--color-accent);
+            transform: translateX(-5px);
+        }
+
+        /* Hero section du projet */
+        .project-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10rem 2rem 6rem;
+            background: white;
+            text-align: center;
+        }
+
+        .project-hero-content {
+            max-width: 900px;
+        }
+
+        .project-category {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .project-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .project-hero p {
+            font-size: 1.3rem;
+            color: var(--color-gray);
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .meta-value {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        /* Image principale */
+        .project-featured-image {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .project-featured-image img,
+        .project-featured-image .image-placeholder {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-placeholder {
+            background: var(--color-light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: var(--color-gray);
+        }
+
+        /* Contenu du projet */
+        .project-content {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-section {
+            margin-bottom: 4rem;
+        }
+
+        .content-section h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--color-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--color-gray);
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        /* Grille d'images */
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .gallery-item img,
+        .gallery-item .image-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item.full-width {
+            grid-column: 1 / -1;
+            height: 500px;
+        }
+
+        /* Tags du projet */
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        .tag {
+            padding: 0.6rem 1.5rem;
+            background: white;
+            border: 2px solid var(--color-light-gray);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        /* Section suivant */
+        .next-project {
+            background: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .next-project h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--color-gray);
+        }
+
+        .next-project-link {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .next-project-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .next-project-link:hover {
+            color: var(--color-accent);
+        }
+
+        .next-project-link:hover::after {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--color-light-gray);
+        }
+
+        footer p {
+            color: var(--color-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .project-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.full-width {
+                height: 400px;
+            }
+
+            .project-meta {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .back-button {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Effet de grain subtil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <!-- Bouton retour -->
+    <a href="portfolio.html#projets" class="back-button">← Retour aux projets</a>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="portfolio.html#apropos">À propos</a></li>
+            <li><a href="portfolio.html#projets">Projets</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="portfolio.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero du projet -->
+    <section class="project-hero">
+        <div class="project-hero-content">
+            <div class="project-category">PROJET 01 — DESIGN & DÉVELOPPEMENT</div>
+            <h1>Nom du Projet</h1>
+            <p>
+                Une description captivante de votre projet qui présente l'objectif principal, le défi relevé et l'impact créé. 
+                Cette introduction donne le ton et engage le lecteur dans votre démarche créative.
+            </p>
+            
+            <!-- Métadonnées du projet - À PERSONNALISER -->
+            <div class="project-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Client</div>
+                    <div class="meta-value">Nom du Client</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Année</div>
+                    <div class="meta-value">2024</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Durée</div>
+                    <div class="meta-value">3 mois</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Rôle</div>
+                    <div class="meta-value">Designer & Dev</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image principale - À PERSONNALISER -->
+    <div class="project-featured-image">
+        <div class="image-placeholder">Image Principale</div>
+        <!-- Remplacez par: <img src="votre-image-principale.jpg" alt="Nom du projet"> -->
+    </div>
+
+    <!-- Contenu du projet -->
+    <div class="project-content">
+        
+        <!-- Section Contexte - À PERSONNALISER -->
+        <div class="content-section">
+            <h2>Contexte & Défi</h2>
+            <p>
+                Présentez ici le contexte du projet : qui est le client, quel était son besoin, pourquoi ce projet était-il important. 
+                Décrivez les contraintes, les défis spécifiques que vous avez dû relever, et les objectifs à atteindre.
+            </p>
+            <p>
+                Expliquez les enjeux business, les attentes des utilisateurs, ou tout autre élément qui a influencé votre approche 
+                créative et technique.
+            </p>
+        </div>
+
+        <!-- Section Solution - À PERSONNALISER -->
+        <div class="content-section">
+            <h2>Solution & Approche</h2>
+            <p>
+                Décrivez votre processus créatif, les décisions de design que vous avez prises, et pourquoi. 
+                Expliquez comment vous avez résolu les problématiques identifiées.
+            </p>
+            <ul>
+                <li>Recherche utilisateur et analyse des besoins</li>
+                <li>Création de wireframes et prototypes interactifs</li>
+                <li>Design system et charte graphique personnalisée</li>
+                <li>Développement front-end responsive et optimisé</li>
+                <li>Tests utilisateurs et itérations</li>
+            </ul>
+        </div>
+
+        <!-- Galerie d'images - À PERSONNALISER -->
+        <div class="project-gallery">
+            <div class="gallery-item">
+                <div class="image-placeholder">Image 1</div>
+                <!-- <img src="image1.jpg" alt="Description"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="image-placeholder">Image 2</div>
+                <!-- <img src="image2.jpg" alt="Description"> -->
+            </div>
+            <div class="gallery-item full-width">
+                <div class="image-placeholder">Image Large</div>
+                <!-- <img src="image-large.jpg" alt="Description"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="image-placeholder">Image 3</div>
+                <!-- <img src="image3.jpg" alt="Description"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="image-placeholder">Image 4</div>
+                <!-- <img src="image4.jpg" alt="Description"> -->
+            </div>
+        </div>
+
+        <!-- Section Résultats - À PERSONNALISER -->
+        <div class="content-section">
+            <h2>Résultats & Impact</h2>
+            <p>
+                Partagez les résultats concrets de votre travail : amélioration de l'expérience utilisateur, augmentation du trafic, 
+                retour client positif, prix remporté, etc.
+            </p>
+            <p>
+                Utilisez des données chiffrées si possible pour illustrer l'impact de votre projet. Montrez comment votre travail 
+                a contribué au succès du client et à l'atteinte de ses objectifs.
+            </p>
+        </div>
+
+        <!-- Technologies utilisées - À PERSONNALISER -->
+        <div class="content-section">
+            <h2>Technologies & Outils</h2>
+            <div class="project-tags">
+                <span class="tag">Figma</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Framer Motion</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Projet suivant - À PERSONNALISER -->
+    <section class="next-project">
+        <h2>Projet suivant</h2>
+        <a href="projet-02.html" class="next-project-link">Nom du Projet Suivant →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Votre Nom. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
